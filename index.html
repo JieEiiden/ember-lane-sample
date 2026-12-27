@@ -9,44 +9,51 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ember Lane Coffee: your usual, warm and ready">
 <meta property="og:description" content="A one-barista café on Lantern Street. Sample website by Jiemotion.">
-<meta name="theme-color" content="#F5B335">
+<meta name="theme-color" content="#F1D2A9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="gsap.min.js" defer></script>
+<script src="ScrollTrigger.min.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#menu">Skip to the menu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bean" viewBox="0 0 100 140"><ellipse cx="50" cy="70" rx="42" ry="62" fill="currentColor"/><path d="M52 10c-22 30 20 46 0 72s18 34 0 54" fill="none" stroke="#3B2216" stroke-width="7" stroke-linecap="round"/></symbol><symbol id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="12"/></symbol><symbol id="disc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="currentColor"/></symbol></svg>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header>
   <a class="brand" href="#top"><img src="favicon.svg" alt="" width="40" height="40">Ember Lane</a>
   <nav aria-label="Main"><a href="#menu">Menu</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
 </header>
 <main>
   <section class="hero" id="top">
+    <div class="shapes" aria-hidden="true"><svg class="a1"><use href="#ring"/></svg><svg class="a2"><use href="#disc"/></svg><svg class="a3"><use href="#bean"/></svg><svg class="a4"><use href="#bean"/></svg><svg class="a5"><use href="#bean"/></svg></div>
     <div class="words">
-      <h1><span>Your usual,</span> <span>warm and</span> <span>ready.</span></h1>
-      <p class="lead">Ember Lane is a one-barista café on Lantern Street. Order on WhatsApp and we’ll have it waiting at the counter.</p>
-      <div class="row"><button class="btn" type="button" data-order>Order on WhatsApp</button><a class="link" href="#menu">See the menu</a></div>
-      <p class="status" data-status role="status"></p>
+      <h1>Your usual, warm and ready.</h1>
+      <p class="lead in">Ember Lane is a one-barista café on Lantern Street. Order on WhatsApp and we’ll have it waiting at the counter.</p>
+      <div class="row in"><button class="btn mag" type="button" data-order>Order on WhatsApp</button><a class="link" href="#menu">See the menu</a></div>
+      <p class="status in" data-status role="status"></p>
     </div>
     <div class="counter">
-      <svg class="mug" viewBox="0 0 520 540" aria-hidden="true">
-        <g class="steam" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M165 128c-26-28 26-46 0-84"/><path d="M232 116c-28-32 28-54 0-98"/><path d="M299 128c-26-28 26-46 0-84"/></g>
-        <path d="M384 238h32a62 62 0 0 1 0 150h-46" fill="none" stroke="#24120A" stroke-width="48" stroke-linecap="round"/><path d="M384 238h32a62 62 0 0 1 0 150h-46" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round"/>
-        <path d="M66 176h332l-16 306a44 44 0 0 1-44 42H126a44 44 0 0 1-44-42z" fill="#fff"/>
-        <path d="M322 176h76l-16 306a44 44 0 0 1-44 42h-52c22-90 34-210 36-348z" fill="#D5E3DD"/>
-        <ellipse cx="232" cy="176" rx="170" ry="33" fill="#24120A"/><ellipse cx="232" cy="178" rx="151" ry="23" fill="#8A4B22"/><path d="M232 194c-44-2-74-10-74-17 0-6 18-9 34-6 14 2 26 7 40 7s26-5 40-7c16-3 34 0 34 6 0 7-30 15-74 17z" fill="#FBE3BD"/>
-        <path class="flame" d="M214 274c-6 40-52 62-52 114a56 56 0 0 0 112 0c0-26-14-40-20-60-8 10-12 18-14 28-14-22-10-54-26-82z" fill="#D9481C"/><path d="M218 372c-4 14-20 22-20 40a22 22 0 0 0 44 0c0-16-18-22-24-40z" fill="#F5B335"/>
+      <svg class="mug in" viewBox="0 0 520 540" aria-hidden="true">
+        <g class="steam" fill="none" stroke="#3B2216" stroke-width="12" stroke-linecap="round"><path d="M165 128c-26-28 26-46 0-84"/><path d="M232 116c-28-32 28-54 0-98"/><path d="M299 128c-26-28 26-46 0-84"/></g>
+        <path d="M384 238h32a62 62 0 0 1 0 150h-46" fill="none" stroke="#3B2216" stroke-width="38" stroke-linecap="round"/>
+        <path d="M66 176h332l-16 306a44 44 0 0 1-44 42H126a44 44 0 0 1-44-42z" fill="#3B2216"/>
+        <path d="M322 176h76l-16 306a44 44 0 0 1-44 42h-52c22-90 34-210 36-348z" fill="#2A170E"/>
+        <ellipse cx="232" cy="176" rx="170" ry="33" fill="#5C3926"/><ellipse cx="232" cy="179" rx="151" ry="23" fill="#9A6240"/><path d="M232 195c-44-2-74-10-74-17 0-6 18-9 34-6 14 2 26 7 40 7s26-5 40-7c16-3 34 0 34 6 0 7-30 15-74 17z" fill="#FBEBD5"/>
+        <path class="flame" d="M214 274c-6 40-52 62-52 114a56 56 0 0 0 112 0c0-26-14-40-20-60-8 10-12 18-14 28-14-22-10-54-26-82z" fill="#17756F" stroke="#FBEBD5" stroke-width="7" stroke-linejoin="round"/>
       </svg>
-      <div class="sign"><strong>Ember Latte</strong><span>Brown sugar and cinnamon</span><b>$5.25</b></div>
+      <div class="sign in"><strong>Ember Latte</strong><span>Brown sugar and cinnamon</span><b>$5.25</b></div>
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true"><div id="marquee"><div><span>Espresso</span><i></i><span>Flat White</span><i></i><span>Ember Latte</span><i></i><span>Cold Brew</span><i></i><span>Chai Latte</span><i></i><span>Matcha Latte</span><i></i><span>Croissant</span><i></i></div><div><span>Espresso</span><i></i><span>Flat White</span><i></i><span>Ember Latte</span><i></i><span>Cold Brew</span><i></i><span>Chai Latte</span><i></i><span>Matcha Latte</span><i></i><span>Croissant</span><i></i></div></div></div>
+
   <section class="menu" id="menu" aria-labelledby="menu-h">
     <div class="wrap">
-      <h2 id="menu-h">Today’s menu</h2>
+      <h2 class="rv" id="menu-h">Today’s menu</h2>
       <div class="board">
         <div>
         <h3>Coffee</h3>
@@ -72,30 +79,32 @@
         </ul>
         </div>
       </div>
-      <button class="btn" type="button" data-order>Order on WhatsApp</button>
+      <button class="btn mag" type="button" data-order>Order on WhatsApp</button>
     </div>
   </section>
 
   <section class="story" id="story" aria-labelledby="story-h">
+    <div class="shapes" aria-hidden="true"><svg class="b1"><use href="#bean"/></svg><svg class="b2"><use href="#ring"/></svg><svg class="b3"><use href="#bean"/></svg></div>
     <div class="wrap">
       <div>
-        <h2 id="story-h">One counter, one barista</h2>
-        <p>Ember Lane started as a Saturday-only counter with one grinder.</p>
-        <p>The Ember Latte began on a rainy Tuesday, when the owner stirred brown sugar and too much cinnamon into steamed milk. It has stayed on the menu since.</p>
+        <h2 class="rv" id="story-h">One counter, one barista</h2>
+        <p class="rv">Ember Lane started as a Saturday-only counter with one grinder.</p>
+        <p class="rv">The Ember Latte began on a rainy Tuesday, when the owner stirred brown sugar and too much cinnamon into steamed milk. It has stayed on the menu since.</p>
       </div>
       <dl>
-        <div><dt>Roasted twice a week</dt><dd>Small batches, so the beans in your cup are only a few days old.</dd></div>
-        <div><dt>One barista</dt><dd>The owner pulls every shot and remembers your usual.</dd></div>
-        <div><dt>Pickup in 10 to 30 minutes</dt><dd>Order on WhatsApp and we’ll tell you when it’s ready.</dd></div>
+        <div class="rv"><dt>Roasted twice a week</dt><dd>Small batches, so the beans in your cup are only a few days old.</dd></div>
+        <div class="rv"><dt>One barista</dt><dd>The owner pulls every shot and remembers your usual.</dd></div>
+        <div class="rv"><dt>Pickup in 10 to 30 minutes</dt><dd>Order on WhatsApp and we’ll tell you when it’s ready.</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="shapes" aria-hidden="true"><svg class="c1"><use href="#ring"/></svg><svg class="c2"><use href="#bean"/></svg><svg class="c3"><use href="#bean"/></svg></div>
     <div class="wrap">
       <div>
-        <h2 id="visit-h">Visit Ember Lane</h2>
-        <p class="address">12 Lantern Street</p>
+        <h2 class="rv" id="visit-h">Visit Ember Lane</h2>
+        <p class="address rv">12 Lantern Street</p>
         <p data-status></p>
         <div class="door" aria-hidden="true"><span id="door">Open</span></div>
       </div>
