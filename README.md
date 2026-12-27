@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript, no build step.
 
 - `index.html`: all the text, the menu and the prices
 - `style.css`: colours are at the top
-- `app.js`: order ticket, drink quiz and opening hours
+- `app.js`: opening hours and the sample WhatsApp button
 
 Live: https://emberlane-psi.vercel.app
 

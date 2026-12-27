@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ember Lane Coffee: your usual, warm and ready</title>
-<meta name="description" content="A one-barista café on Lantern Street. Pick your drinks on the page and collect them at the counter. Sample website by Jiemotion.">
+<meta name="description" content="A one-barista café on Lantern Street. Order on WhatsApp and collect it at the counter. Sample website by Jiemotion.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ember Lane Coffee: your usual, warm and ready">
@@ -21,14 +21,14 @@
 <a class="skip" href="#menu">Skip to the menu</a>
 <header>
   <a class="brand" href="#top"><img src="favicon.svg" alt="" width="40" height="40">Ember Lane</a>
-  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#quiz">Find your drink</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
 </header>
 <main>
   <section class="hero" id="top">
     <div class="words">
       <h1><span>Your usual,</span> <span>warm and</span> <span>ready.</span></h1>
-      <p class="lead">Ember Lane is a one-barista café on Lantern Street. Pick your drinks here and we’ll have them waiting at the counter.</p>
-      <div class="row"><a class="btn" href="#menu">Order ahead</a><a class="link" href="#visit">Find us</a></div>
+      <p class="lead">Ember Lane is a one-barista café on Lantern Street. Order on WhatsApp and we’ll have it waiting at the counter.</p>
+      <div class="row"><button class="btn" type="button" data-order>Order on WhatsApp</button><a class="link" href="#menu">See the menu</a></div>
       <p class="status" data-status role="status"></p>
     </div>
     <div class="counter">
@@ -40,59 +40,39 @@
         <ellipse cx="232" cy="176" rx="170" ry="33" fill="#24120A"/><ellipse cx="232" cy="178" rx="151" ry="23" fill="#8A4B22"/><path d="M232 194c-44-2-74-10-74-17 0-6 18-9 34-6 14 2 26 7 40 7s26-5 40-7c16-3 34 0 34 6 0 7-30 15-74 17z" fill="#FBE3BD"/>
         <path class="flame" d="M214 274c-6 40-52 62-52 114a56 56 0 0 0 112 0c0-26-14-40-20-60-8 10-12 18-14 28-14-22-10-54-26-82z" fill="#D9481C"/><path d="M218 372c-4 14-20 22-20 40a22 22 0 0 0 44 0c0-16-18-22-24-40z" fill="#F5B335"/>
       </svg>
-      <div class="sign"><strong>Ember Latte</strong><span>Brown sugar and cinnamon, $5.25</span><button class="add" type="button" data-add="ember" aria-label="Add an Ember Latte">Add one</button></div>
+      <div class="sign"><strong>Ember Latte</strong><span>Brown sugar and cinnamon</span><b>$5.25</b></div>
     </div>
   </section>
 
   <section class="menu" id="menu" aria-labelledby="menu-h">
     <div class="wrap">
       <h2 id="menu-h">Today’s menu</h2>
-      <div class="order">
-        <div class="board">
+      <div class="board">
+        <div>
         <h3>Coffee</h3>
         <ul>
-          <li data-item="espresso" data-price="3"><div><strong>Espresso</strong><span>Double shot, short and rich.</span></div><b>$3.00</b><button class="add" type="button" data-add="espresso" aria-label="Add Espresso">Add</button></li>
-          <li data-item="flat" data-price="4.5"><div><strong>Flat White</strong><span>Silky milk, two shots.</span></div><b>$4.50</b><button class="add" type="button" data-add="flat" aria-label="Add Flat White">Add</button></li>
-          <li data-item="latte" data-price="4.75"><div><strong>Latte</strong><span>Mild and milky.</span></div><b>$4.75</b><button class="add" type="button" data-add="latte" aria-label="Add Latte">Add</button></li>
-          <li data-item="ember" data-price="5.25"><div><strong>Ember Latte</strong><span>Brown sugar, cinnamon and steamed milk. The house favorite.</span></div><b>$5.25</b><button class="add" type="button" data-add="ember" aria-label="Add Ember Latte">Add</button></li>
-          <li data-item="cold" data-price="4.5"><div><strong>Cold Brew</strong><span>Steeped for 16 hours, served over ice.</span></div><b>$4.50</b><button class="add" type="button" data-add="cold" aria-label="Add Cold Brew">Add</button></li>
+          <li><div><strong>Espresso</strong><span>Double shot, short and rich.</span></div><b>$3.00</b></li>
+          <li><div><strong>Flat White</strong><span>Silky milk, two shots.</span></div><b>$4.50</b></li>
+          <li><div><strong>Latte</strong><span>Mild and milky.</span></div><b>$4.75</b></li>
+          <li><div><strong>Ember Latte</strong><span>Brown sugar, cinnamon and steamed milk. The house favorite.</span></div><b>$5.25</b></li>
+          <li><div><strong>Cold Brew</strong><span>Steeped for 16 hours, served over ice.</span></div><b>$4.50</b></li>
         </ul>
+        </div>
+        <div>
         <h3>Not coffee</h3>
         <ul>
-          <li data-item="choc" data-price="4.5"><div><strong>Hot Chocolate</strong><span>Dark chocolate and whole milk.</span></div><b>$4.50</b><button class="add" type="button" data-add="choc" aria-label="Add Hot Chocolate">Add</button></li>
-          <li data-item="chai" data-price="4.75"><div><strong>Chai Latte</strong><span>Spiced black tea with milk.</span></div><b>$4.75</b><button class="add" type="button" data-add="chai" aria-label="Add Chai Latte">Add</button></li>
-          <li data-item="matcha" data-price="5"><div><strong>Matcha Latte</strong><span>Whisked green tea, lightly sweet.</span></div><b>$5.00</b><button class="add" type="button" data-add="matcha" aria-label="Add Matcha Latte">Add</button></li>
+          <li><div><strong>Hot Chocolate</strong><span>Dark chocolate and whole milk.</span></div><b>$4.50</b></li>
+          <li><div><strong>Chai Latte</strong><span>Spiced black tea with milk.</span></div><b>$4.75</b></li>
+          <li><div><strong>Matcha Latte</strong><span>Whisked green tea, lightly sweet.</span></div><b>$5.00</b></li>
         </ul>
         <h3>Bites</h3>
         <ul>
-          <li data-item="croissant" data-price="3.5"><div><strong>Butter Croissant</strong><span>Baked every morning.</span></div><b>$3.50</b><button class="add" type="button" data-add="croissant" aria-label="Add Butter Croissant">Add</button></li>
-          <li data-item="cookie" data-price="2.5"><div><strong>Oat Cookie</strong><span>Chewy, with brown sugar.</span></div><b>$2.50</b><button class="add" type="button" data-add="cookie" aria-label="Add Oat Cookie">Add</button></li>
+          <li><div><strong>Butter Croissant</strong><span>Baked every morning.</span></div><b>$3.50</b></li>
+          <li><div><strong>Oat Cookie</strong><span>Chewy, with brown sugar.</span></div><b>$2.50</b></li>
         </ul>
         </div>
-        <aside class="ticket" id="ticket" aria-labelledby="ticket-h">
-          <div class="paper">
-            <h3 id="ticket-h">Your order</h3>
-            <p id="empty">Nothing yet. Tap Add on a drink to start.</p>
-            <button class="usual" id="usual" type="button" hidden></button>
-            <ul id="lines"></ul>
-            <fieldset><legend>Ready in</legend><label><input type="radio" name="min" value="10" checked><span>10 min</span></label><label><input type="radio" name="min" value="20"><span>20 min</span></label><label><input type="radio" name="min" value="30"><span>30 min</span></label></fieldset>
-            <p class="total"><span>Total</span><span id="total">$0.00</span></p>
-            <button class="btn" id="place" type="button" disabled>Place sample order</button>
-          </div>
-          <p id="msg" role="status"></p>
-        </aside>
       </div>
-    </div>
-  </section>
-
-  <section class="quiz" id="quiz" aria-labelledby="quiz-h">
-    <div class="wrap">
-      <svg class="glass-cup" viewBox="0 0 300 380" aria-hidden="true"><defs><clipPath id="cup"><path d="M34 40h232l-24 290a26 26 0 0 1-26 24H84a26 26 0 0 1-26-24z"/></clipPath></defs><path d="M34 40h232l-24 290a26 26 0 0 1-26 24H84a26 26 0 0 1-26-24z" fill="#DCEBE4"/><g clip-path="url(#cup)"><g id="fill"><path d="M-300 56q37-18 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0V420H-300z"/></g></g><path d="M34 40h232l-24 290a26 26 0 0 1-26 24H84a26 26 0 0 1-26-24z" fill="none" stroke="#24120A" stroke-width="12" stroke-linejoin="round"/></svg>
-      <div>
-        <h2 id="quiz-h">Not sure what to order?</h2>
-        <p class="lead">Answer three quick questions and we’ll suggest a drink.</p>
-        <div id="q" aria-live="polite"></div>
-      </div>
+      <button class="btn" type="button" data-order>Order on WhatsApp</button>
     </div>
   </section>
 
@@ -106,7 +86,7 @@
       <dl>
         <div><dt>Roasted twice a week</dt><dd>Small batches, so the beans in your cup are only a few days old.</dd></div>
         <div><dt>One barista</dt><dd>The owner pulls every shot and remembers your usual.</dd></div>
-        <div><dt>Pickup in 10 to 30 minutes</dt><dd>Order from this page and choose your time.</dd></div>
+        <div><dt>Pickup in 10 to 30 minutes</dt><dd>Order on WhatsApp and we’ll tell you when it’s ready.</dd></div>
       </dl>
     </div>
   </section>
@@ -125,6 +105,12 @@
 </main>
 <footer><div class="wrap"><p>Ember Lane Coffee is a made-up shop. The address, menu and hours are examples, and no order is ever sent.</p></div></footer>
 <section class="sample" lang="id" aria-label="Tentang website ini"><div class="wrap"><p>Website merupakan sample dari Jiemotion.</p><a class="btn" href="https://jiemotion.vercel.app/">Pesan Web</a></div></section>
-<div class="bar" id="bar"><span id="bar-t"></span><a href="#ticket">View order</a></div>
+<dialog id="chat" aria-labelledby="chat-h">
+  <h2 id="chat-h">This button opens WhatsApp</h2>
+  <p>On a real website, your customer lands in your chat with this message already written:</p>
+  <p class="bubble">Hi Ember Lane, I’d like to order:</p>
+  <p>Ember Lane is made up, so nothing is sent.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
 </body>
 </html>
