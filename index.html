@@ -1,406 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ember Lane Coffee</title>
-<meta name="description" content="Concept project: a glass-style coffee shop page with GSAP motion, a tap-to-order menu, a find-your-drink quiz and a live open-now badge.">
+<title>Ember Lane Coffee: your usual, warm and ready</title>
+<meta name="description" content="A one-barista café on Lantern Street. Pick your drinks on the page and collect them at the counter. Sample website by Jiemotion.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ember Lane Coffee: your usual, warm and ready">
-<meta property="og:description" content="Concept project: a one-barista café with a tap-to-order menu, a find-your-drink quiz and a live open-now badge.">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#F1D2A9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2B170D" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='%232B170D'/%3E%3Cpath%20d='M18%2026h24v9a10%2010%200%200%201-10%2010h-4a10%2010%200%200%201-10-10z'%20fill='%23F6EBDD'/%3E%3Cpath%20d='M42%2029h3a5%205%200%200%201%200%2010h-3'%20fill='none'%20stroke='%23F6EBDD'%20stroke-width='3'/%3E%3Cpath%20d='M27%2013c-2%203%202%204%200%208M34%2013c-2%203%202%204%200%208'%20stroke='%23E79A52'%20stroke-width='2.5'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:description" content="A one-barista café on Lantern Street. Sample website by Jiemotion.">
+<meta name="theme-color" content="#F5B335">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet"></noscript>
-<script src="gsap.min.js"></script>
-<script src="ScrollTrigger.min.js"></script>
-<script>if(window.gsap&&window.ScrollTrigger)document.documentElement.className="js";var fl=document.createElement("link");fl.rel="stylesheet";fl.href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap";document.head.appendChild(fl);setTimeout(function(){if(!window.heroOn&&document.documentElement.className==="js")document.documentElement.classList.add("static")},2500)</script>
-<style>
-:root{--bg1:#FBEBD5;--bg2:#F1D2A9;--bg3:#E4B286;--ink:#3B2216;--muted:#523625;--glass:rgba(255,251,245,.64);--glass-b:rgba(255,255,255,.75);--shadow:rgba(75,46,30,.16);--link:#0B5F59;--btn:#17756F;--btn2:#0D524E;--btn-ink:#F6EBDD;--orb1:rgba(232,150,70,.6);--orb2:rgba(200,90,50,.38);--orb3:rgba(23,117,111,.3);--g1:#F8C27E;--g2:#EDA062;--gt1:#7AD3CB;--gt2:#45B1A9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1A0E08;--bg2:#2B170D;--bg3:#46281A;--ink:#F6EBDD;--muted:#E3D0B8;--glass:rgba(30,15,8,.46);--glass-b:rgba(255,255,255,.22);--shadow:rgba(0,0,0,.45);--link:#5CC4BD;--orb1:rgba(232,150,70,.36);--orb2:rgba(200,90,50,.3);--orb3:rgba(23,117,111,.45);--g1:#E79A52;--g2:#A9441C;--gt1:#2BA79F;--gt2:#0E5A55;color-scheme:dark}}
-:root[data-theme="dark"]{--bg1:#1A0E08;--bg2:#2B170D;--bg3:#46281A;--ink:#F6EBDD;--muted:#E3D0B8;--glass:rgba(30,15,8,.46);--glass-b:rgba(255,255,255,.22);--shadow:rgba(0,0,0,.45);--link:#5CC4BD;--orb1:rgba(232,150,70,.36);--orb2:rgba(200,90,50,.3);--orb3:rgba(23,117,111,.45);--g1:#E79A52;--g2:#A9441C;--gt1:#2BA79F;--gt2:#0E5A55;color-scheme:dark}
-html{scroll-padding-top:calc(86px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-a,button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-:focus:not(:focus-visible){outline:none}
-body{margin:0;background:var(--bg2);color:var(--ink);font:400 1.0625rem/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;line-height:1.1;margin:0}
-h1{font-size:clamp(2.8rem,7.4vw,5.4rem);font-weight:700;letter-spacing:-.025em;perspective:700px}
-h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;letter-spacing:-.015em}
-h3{font-size:1.3rem;font-weight:500}
-p{margin:0}
-a{color:var(--link)}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
-[hidden]{display:none!important}
-.skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:var(--btn-ink);padding:.6rem 1rem;border-radius:8px;z-index:60}
-.skip:focus{left:8px}
-.wrap{width:min(1160px,calc(100% - 2.5rem));margin:0 auto}
-.sec{padding:5.5rem 0}
-.note,.meta,.empty{color:var(--muted);font-size:.95rem}
-/* background */
-.bgl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(165deg,var(--bg1),var(--bg2) 55%,var(--bg3))}
-.orb{position:absolute;border-radius:50%;will-change:transform}
-.o1{width:52vmax;height:52vmax;left:-16vmax;top:-14vmax;background:radial-gradient(circle,var(--orb1),transparent 68%)}
-.o2{width:46vmax;height:46vmax;right:-16vmax;top:26vh;background:radial-gradient(circle,var(--orb2),transparent 68%)}
-.o3{width:42vmax;height:42vmax;left:18vw;bottom:-18vmax;background:radial-gradient(circle,var(--orb3),transparent 68%)}
-.prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:4px;width:100%;background:linear-gradient(90deg,#E8964A,#17756F);transform:scaleX(0);transform-origin:0 50%;z-index:50}
-/* glass */
-.glass{position:relative;overflow:hidden;background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 12px 40px var(--shadow),inset 0 1px 0 rgba(255,255,255,.35);border-radius:26px}
-.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.3),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
-.glass:hover::before{opacity:1}
-.glass>*{position:relative}
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.5rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:linear-gradient(135deg,var(--btn),var(--btn2));color:var(--btn-ink);font:700 1rem "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(13,82,78,.35);transition:filter .2s,box-shadow .2s}
-.btn:hover{filter:brightness(1.12);box-shadow:0 10px 26px rgba(23,117,111,.5)}
-.btn:disabled{opacity:.45;cursor:not-allowed;filter:none;box-shadow:none}
-.btn.ghost{background:var(--glass);color:var(--ink);border-color:var(--glass-b);box-shadow:none;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.btn.sm{min-height:44px;padding:.4rem 1.1rem;min-width:84px}
-.btn.done{background:var(--ink);color:var(--bg1)}
-/* nav */
-.top{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;margin:0 auto;width:min(1120px,calc(100% - 24px));z-index:40;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.45rem .5rem .45rem 1rem;border-radius:999px}
-.brand{display:flex;align-items:center;min-height:44px;gap:.6rem;text-decoration:none;color:var(--ink);font:700 1.2rem Fraunces,Georgia,serif}
-.brand svg{width:40px;height:40px}
-.top nav{display:flex;gap:1.5rem}
-.top nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:.5rem 0;min-height:44px;display:inline-flex;align-items:center;background:linear-gradient(var(--btn),var(--btn)) 0 100%/0 3px no-repeat;transition:background-size .3s}
-.top nav a:hover{background-size:100% 3px}
-.nr{display:flex;align-items:center;gap:.6rem}
-.lang{display:inline-flex;border:1px solid var(--glass-b);border-radius:999px;overflow:hidden}
-.lang button{min-width:46px;min-height:44px;border:0;background:transparent;color:var(--ink);font:700 .95rem "DM Sans",sans-serif;cursor:pointer;transition:background .25s,color .25s}
-.lang button[aria-pressed="true"]{background:linear-gradient(135deg,var(--btn),var(--btn2));color:var(--btn-ink)}
-/* hero */
-.hero{padding:9rem 0 4.5rem}
-.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
-.w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
-.c{display:inline-block}
-.lead{margin:1.3rem 0 1.8rem;max-width:34rem;font-size:1.2rem}
-.badge{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 1.1rem;border-radius:999px;font-weight:500;margin-bottom:1.5rem}
-.badge i{width:11px;height:11px;border-radius:50%;background:var(--muted);flex:none}
-.badge.open i{background:var(--link);box-shadow:0 0 0 0 rgba(23,117,111,.55);animation:pulse 2s infinite}
-@keyframes pulse{100%{box-shadow:0 0 0 10px rgba(23,117,111,0)}}
-.cta{display:flex;gap:.8rem;flex-wrap:wrap}
-.stage{position:relative;padding:1.2rem}
-.cup-card{border-radius:44px;padding:2.2rem;background:radial-gradient(circle at 50% 38%,rgba(255,196,120,.42),transparent 66%),var(--glass)}
-.cup-card svg{width:100%;height:auto;display:block}
-.steam{stroke-dasharray:60}
-.tag{position:absolute;right:2%;top:2%;width:108px;height:108px;padding:.5rem;border:3px solid var(--glass-b);border-radius:50%;background:linear-gradient(135deg,var(--btn),var(--btn2));color:var(--btn-ink);font:700 .88rem/1.15 "DM Sans",system-ui,sans-serif;text-align:center;cursor:pointer;box-shadow:0 10px 26px rgba(13,82,78,.45);transition:filter .2s}
-.tag:hover{filter:brightness(1.15)}
-/* marquee */
-.marq{overflow:hidden;padding:1.1rem 0;border-block:1px solid var(--glass-b);background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.mq{display:flex;width:max-content}
-.mg{display:flex;align-items:center;gap:2rem;padding-right:2rem;font:700 clamp(1.5rem,4vw,2.5rem)/1.2 Fraunces,Georgia,serif}
-.mg span{white-space:nowrap}
-.mg i{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,#E8964A,#17756F);flex:none}
-/* headings */
-.head{margin-bottom:2rem}
-h2.hd::after{content:"";display:block;height:4px;width:var(--w,84px);margin-top:.8rem;border-radius:4px;background:linear-gradient(90deg,#E8964A,#17756F)}
-.js h2.hd{--w:0px}
-/* menu */
-.menu-grid{display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start}
-.board{padding:1.6rem 1.6rem .8rem}
-.board h3{margin:.3rem 0 .2rem;font-size:1.45rem}
-.board ul{list-style:none;margin:0 0 1.4rem;padding:0}
-.board li{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.7rem .5rem;border-bottom:1px solid var(--glass-b);border-radius:12px;transition:background .25s,transform .25s}
-.board li:hover{background:rgba(255,255,255,.2);transform:translateX(6px)}
-.board small{display:block;color:var(--muted);font-size:.92rem}
-.price{font-weight:700;font-variant-numeric:tabular-nums}
-.ticket{padding:1.4rem;position:sticky;top:calc(92px + env(safe-area-inset-top,0px))}
-.ticket ul{list-style:none;margin:.8rem 0;padding:0}
-.ticket li{display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;padding:.55rem .3rem;border-bottom:1px solid var(--glass-b);border-radius:8px}
-.qty{display:flex;align-items:center;gap:.4rem;grid-column:1/3}
-.qty button{width:44px;height:44px;border:1px solid var(--glass-b);border-radius:50%;background:var(--glass);color:var(--ink);font:700 1.1rem "DM Sans",sans-serif;cursor:pointer}
-.usual{width:100%;height:auto;margin-top:.8rem;white-space:normal;text-align:left;justify-content:flex-start;line-height:1.3}
-.pick{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;font-size:.95rem}.pick>span{flex:0 0 100%}
-.pick button{min-width:48px;min-height:44px;border:1px solid var(--glass-b);border-radius:999px;background:var(--glass);color:var(--ink);font:700 .95rem "DM Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg1)}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin:.9rem 0 1rem}
-#msg{margin-top:.8rem;font-size:.95rem}
-.bean{position:fixed;left:0;top:0;width:16px;height:22px;margin:-11px 0 0 -8px;border-radius:50%;background:#8B5A3C;z-index:70;pointer-events:none}
-.bean::after{content:"";position:absolute;left:7px;top:3px;width:2px;height:16px;background:#2E1B11;border-radius:2px;transform:rotate(18deg)}
-.bean.s{width:10px;height:14px;margin:-7px 0 0 -5px}.bean.s::after{left:4px;top:2px;height:10px}
-.bar{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:1rem;padding:.45rem .45rem .45rem 1.3rem;border-radius:999px;z-index:45;font-weight:700;visibility:hidden;transform:translateY(170%);transition:transform .5s cubic-bezier(.3,1.4,.5,1),visibility .5s}
-.bar.show{visibility:visible;transform:none}
-#bar-t{display:inline-block}
-/* quiz */
-.quiz-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
-.quiz{padding:2rem;min-height:340px;border-radius:32px}
-.pbar{height:8px;border-radius:8px;background:var(--glass-b);margin-bottom:1.5rem;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#E8964A,#17756F)}
-.opts{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0}
-.opts button{min-height:48px;padding:.5rem 1.4rem;border:1px solid var(--glass-b);border-radius:999px;background:var(--glass);color:var(--ink);font:500 1rem "DM Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s}
-.opts button:hover{background:var(--ink);color:var(--bg1)}
-.res{font:700 2.2rem/1.15 Fraunces,Georgia,serif;margin:.4rem 0}
-/* story */
-.story-g{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
-.story-g p+p{margin-top:1rem}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.tile.big{grid-column:1/-1;padding:1.7rem 1.8rem}.tile.big h3{font-size:1.5rem}.tile.big svg{width:48px;height:48px}.tile.col{flex-direction:column;gap:.7rem}.tile.acc{background:linear-gradient(135deg,var(--btn),var(--btn2));color:var(--btn-ink);border-color:rgba(255,255,255,.3)}.tile.acc svg,.tile.acc p{color:var(--btn-ink)}
-h2.hd,.head .note,.lead,.story-g>div>p,.quiz-g>div>p,footer p{text-shadow:0 0 16px var(--bg1)}
-.tile{display:flex;gap:1rem;align-items:flex-start;padding:1.3rem 1.4rem;border-radius:22px}
-.tile svg{width:38px;height:38px;flex:none;color:var(--link)}
-.tile h3{font-size:1.15rem}
-.tile p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
-/* visit */
-.visit{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:2.4rem;border-radius:34px;align-items:start}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--glass-b);font-weight:400}
-tr{transition:background .2s}
-tr:hover{background:rgba(255,255,255,.2)}
-tr[aria-current] th,tr[aria-current] td{font-weight:700;background:rgba(255,255,255,.28)}
-footer{padding:2rem 0 6.5rem;color:var(--muted);font-size:.95rem}
-/* depth behind the glass */
-.bgl::after{content:"";position:absolute;inset:0;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .14 0 0 0 0 .08 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.sh{position:absolute;height:auto;opacity:.9;will-change:transform}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .sh{opacity:.42}}
-:root[data-theme="dark"] .sh{opacity:.42}
-.s1{left:64vw;top:8vh;width:24vmax;rotate:28deg}.s2{left:-8vw;top:36vh;width:34vmax}.s3{right:-6vw;top:52vh;width:26vmax}.s4{right:3vw;top:84vh;width:24vmax;rotate:-18deg}.s5{left:30vw;top:60vh;width:12vmax;rotate:-40deg}.s6{right:22vw;top:84vh;width:16vmax;rotate:62deg}.s7{left:54vw;top:20vh;width:12vmax}.s8{right:6vw;top:66vh;width:9vmax}
-.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,0) 38%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-/* phones and touch screens: no sticky hover, lighter effects, tidier layout */
-@media(hover:none){.btn:hover{filter:none;box-shadow:0 6px 18px rgba(13,82,78,.35)}.btn.ghost:hover{box-shadow:none}.board li:hover{background:none;transform:none}.opts button:hover{background:var(--glass);color:var(--ink)}tr:hover{background:none}.tag:hover{filter:none}.glass::before{display:none}}
-@media(pointer:coarse){.glass{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}.badge.glass,.marq,.btn.ghost{-webkit-backdrop-filter:none;backdrop-filter:none}.bgl::after{display:none}.sh{opacity:.55}}
-@media(prefers-color-scheme:dark) and (pointer:coarse){:root:not([data-theme="light"]) .sh{opacity:.32}}
-@media(max-width:860px){.board li{grid-template-columns:1fr auto;gap:.5rem 1rem}.board li>div{grid-column:1/-1}.quiz{min-height:0;padding:1.5rem}.brand{font-size:1.1rem}.brand,.btn.sm{white-space:nowrap}.s1{left:auto;right:-8vw;top:44vh}.s7{left:44vw;top:76vh}.stage{max-width:440px;margin:0 auto;width:100%}}
-@media(max-width:560px){.nr .btn{display:none}.tiles{grid-template-columns:1fr}}
-/* phones: marquee drifts with CSS only, on the compositor thread */
-.mq.lite{animation:mq 34s linear infinite;will-change:transform;backface-visibility:hidden}
-@keyframes mq{to{transform:translate3d(-50%,0,0)}}
-/* motion states */
-.js .top,.js .in,.js .rv,.js h1 .c{opacity:0;visibility:hidden}
-.static .top,.static .in,.static .rv,.static h1 .c{opacity:1!important;visibility:visible!important}
-@media(max-width:860px){.top nav{display:none}.hero{padding:7.5rem 0 3rem}.hero-g,.menu-grid,.quiz-g,.story-g,.visit{grid-template-columns:1fr}.hero-g,.quiz-g,.story-g,.visit{gap:1.8rem}.sec{padding:3.5rem 0}.ticket{position:static}.tag{width:104px;height:104px;font-size:.9rem}.visit{padding:1.6rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* built by */
-.built{display:grid;grid-template-columns:1fr 1fr;gap:3rem;padding:2.4rem;border-radius:34px;align-items:start}
-.built .fe{display:grid;gap:1.4rem}
-.built .fe>div{padding-left:1.2rem;border-left:4px solid var(--btn)}
-.built .fe h3{font-size:1.25rem}
-.built .fe p{color:var(--muted);font-size:.97rem;margin-top:.2rem}
-@media(max-width:860px){.built{grid-template-columns:1fr;gap:1.8rem;padding:1.6rem}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
 </head>
 <body>
-<div class="bgl" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
-<svg class="sh s1" viewBox="0 0 100 140"><use href="#bean"/></svg><svg class="sh s2" viewBox="0 0 100 100"><use href="#ring"/></svg><svg class="sh s3" viewBox="0 0 100 100"><use href="#blob"/></svg><svg class="sh s4" viewBox="0 0 100 28"><use href="#pill"/></svg><svg class="sh s5" viewBox="0 0 100 140"><use href="#bean"/></svg><svg class="sh s6" viewBox="0 0 100 140"><use href="#bean"/></svg><svg class="sh s7" viewBox="0 0 100 100"><use href="#ring"/></svg><svg class="sh s8" viewBox="0 0 100 100"><use href="#blob"/></svg>
-</div>
-<div class="prog" id="prog" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gt1)"/><stop offset="1" style="stop-color:var(--gt2)"/></linearGradient>
-<g id="bean"><ellipse cx="50" cy="70" rx="42" ry="62" fill="url(#ga)"/><path d="M52 10c-22 30 20 46 0 72s18 34 0 54" fill="none" stroke="#2E1B11" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/></g>
-<g id="ring"><circle cx="50" cy="50" r="42" fill="none" stroke="url(#ga)" stroke-width="12"/></g><g id="blob"><circle cx="50" cy="50" r="48" fill="url(#ga)"/></g><g id="pill"><rect width="100" height="28" rx="14" fill="url(#gt)"/></g></defs><symbol id="logo" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#2E1B11"/><circle cx="60" cy="60" r="52" fill="none" stroke="#F4E8D8" stroke-width="1.5"/><path id="arc" d="M18 62a42 42 0 0 1 84 0" fill="none"/><text font-family="Fraunces,Georgia,serif" font-size="10.5" font-weight="700" fill="#F4E8D8" letter-spacing="1.5"><textPath href="#arc" startOffset="50%" text-anchor="middle">EMBER LANE COFFEE</textPath></text><path d="M42 68h36v9a14 14 0 0 1-14 14h-8a14 14 0 0 1-14-14z" fill="#F4E8D8"/><path d="M78 71h4a6 6 0 0 1 0 12h-5" fill="none" stroke="#F4E8D8" stroke-width="3"/><path d="M60 44c-7 6-7 12 0 17 7-5 7-11 0-17z" fill="#17756F" stroke="#F4E8D8" stroke-width="1.5"/></symbol></svg>
-<a class="skip" href="#menu" data-t="skip"></a>
-<header class="top glass">
-<a class="brand" href="#top" aria-label="Ember Lane Coffee, home"><svg role="img" aria-label="Ember Lane Coffee logo"><use href="#logo"/></svg>Ember Lane</a>
-<nav aria-label="Main"><a href="#menu" data-t="nMenu"></a><a href="#quiz" data-t="nQuiz"></a><a href="#story" data-t="nStory"></a><a href="#visit" data-t="nVisit"></a></nav>
-<div class="nr"><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="id" aria-pressed="false">ID</button></div><a class="btn sm mag" href="#menu" data-t="c1"></a></div>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header>
+  <a class="brand" href="#top"><img src="favicon.svg" alt="" width="40" height="40">Ember Lane</a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#quiz">Find your drink</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
 </header>
 <main>
-<section class="hero" id="top"><div class="wrap hero-g">
-<div>
-<p class="badge glass in" id="badge" role="status"><i></i><span id="badge-t"></span></p>
-<h1 data-t="h1" data-w></h1>
-<p class="lead in" data-t="lead"></p>
-<div class="cta in"><a class="btn mag" href="#menu" data-t="c1"></a><a class="btn ghost mag" href="#visit" data-t="c2"></a></div>
-</div>
-<div class="stage">
-<div class="cup-card glass in"><svg aria-hidden="true" viewBox="0 0 300 250"><defs><linearGradient id="lw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="tb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--ink);stop-opacity:0"/><stop offset=".22" style="stop-color:var(--ink);stop-opacity:.1"/><stop offset=".78" style="stop-color:var(--ink);stop-opacity:.1"/><stop offset="1" style="stop-color:var(--ink);stop-opacity:0"/></linearGradient><filter id="sb"><feGaussianBlur stdDeviation="2.5"/></filter></defs><g filter="url(#sb)"><path d="M18 14 114 4 156 128 52 150z" fill="url(#lw)"/><path d="M66 9 104 139M24 76 140 62" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none"/></g><rect y="206" width="300" height="44" fill="url(#tb)"/><g fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"><path class="steam" d="M120 85c-14-14 14-24 0-42"/><path class="steam" d="M150 85c-14-14 14-24 0-42"/><path class="steam" d="M180 85c-14-14 14-24 0-42"/></g><ellipse cx="150" cy="226" rx="116" ry="14" fill="var(--ink)" opacity=".18"/><ellipse cx="150" cy="212" rx="104" ry="14" fill="#F4E8D8" stroke="var(--ink)" stroke-opacity=".45" stroke-width="2"/><g transform="rotate(-10 50 222)"><rect x="18" y="214" width="66" height="9" rx="4.5" fill="#8B5A3C"/><rect x="24" y="222" width="62" height="8" rx="4" fill="#A56A45"/></g><rect x="240" y="206" width="17" height="17" rx="3" fill="#C98A55" stroke="var(--ink)" stroke-opacity=".3"/><rect x="256" y="212" width="14" height="14" rx="3" fill="#D9A06B" stroke="var(--ink)" stroke-opacity=".3" transform="rotate(8 263 219)"/><path d="M72 112h156v36a78 66 0 0 1-156 0z" fill="var(--ink)"/><ellipse cx="150" cy="112" rx="78" ry="11" fill="#7A4A2E"/><ellipse cx="150" cy="110" rx="32" ry="4.4" fill="#F4E8D8"/><ellipse cx="150" cy="113.5" rx="23" ry="3.3" fill="#F4E8D8"/><ellipse cx="150" cy="116.5" rx="13" ry="2.3" fill="#F4E8D8"/><path d="M226 128h14a26 26 0 0 1 0 52h-24" fill="none" stroke="var(--ink)" stroke-width="14" stroke-linecap="round"/><path class="fl" d="M150 134c-10 9-10 20 0 27 10-7 10-18 0-27z" fill="#17756F" stroke="#F4E8D8" stroke-width="3"/><use href="#bean" transform="translate(252 178) rotate(40) scale(.14)"/><use href="#bean" transform="translate(34 176) rotate(-30) scale(.12)"/><use href="#bean" transform="translate(276 200) rotate(-70) scale(.1)"/></svg></div>
-<button class="tag in" data-add="ember" data-t="tag"></button>
-</div>
-</div></section>
+  <section class="hero" id="top">
+    <div class="words">
+      <h1><span>Your usual,</span> <span>warm and</span> <span>ready.</span></h1>
+      <p class="lead">Ember Lane is a one-barista café on Lantern Street. Pick your drinks here and we’ll have them waiting at the counter.</p>
+      <div class="row"><a class="btn" href="#menu">Order ahead</a><a class="link" href="#visit">Find us</a></div>
+      <p class="status" data-status role="status"></p>
+    </div>
+    <div class="counter">
+      <svg class="mug" viewBox="0 0 520 540" aria-hidden="true">
+        <g class="steam" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M165 128c-26-28 26-46 0-84"/><path d="M232 116c-28-32 28-54 0-98"/><path d="M299 128c-26-28 26-46 0-84"/></g>
+        <path d="M384 238h32a62 62 0 0 1 0 150h-46" fill="none" stroke="#24120A" stroke-width="48" stroke-linecap="round"/><path d="M384 238h32a62 62 0 0 1 0 150h-46" fill="none" stroke="#fff" stroke-width="32" stroke-linecap="round"/>
+        <path d="M66 176h332l-16 306a44 44 0 0 1-44 42H126a44 44 0 0 1-44-42z" fill="#fff"/>
+        <path d="M322 176h76l-16 306a44 44 0 0 1-44 42h-52c22-90 34-210 36-348z" fill="#D5E3DD"/>
+        <ellipse cx="232" cy="176" rx="170" ry="33" fill="#24120A"/><ellipse cx="232" cy="178" rx="151" ry="23" fill="#8A4B22"/><path d="M232 194c-44-2-74-10-74-17 0-6 18-9 34-6 14 2 26 7 40 7s26-5 40-7c16-3 34 0 34 6 0 7-30 15-74 17z" fill="#FBE3BD"/>
+        <path class="flame" d="M214 274c-6 40-52 62-52 114a56 56 0 0 0 112 0c0-26-14-40-20-60-8 10-12 18-14 28-14-22-10-54-26-82z" fill="#D9481C"/><path d="M218 372c-4 14-20 22-20 40a22 22 0 0 0 44 0c0-16-18-22-24-40z" fill="#F5B335"/>
+      </svg>
+      <div class="sign"><strong>Ember Latte</strong><span>Brown sugar and cinnamon, $5.25</span><button class="add" type="button" data-add="ember" aria-label="Add an Ember Latte">Add one</button></div>
+    </div>
+  </section>
 
-<div class="marq" aria-hidden="true"><div class="mq" id="mq"></div></div>
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <h2 id="menu-h">Today’s menu</h2>
+      <div class="order">
+        <div class="board">
+        <h3>Coffee</h3>
+        <ul>
+          <li data-item="espresso" data-price="3"><div><strong>Espresso</strong><span>Double shot, short and rich.</span></div><b>$3.00</b><button class="add" type="button" data-add="espresso" aria-label="Add Espresso">Add</button></li>
+          <li data-item="flat" data-price="4.5"><div><strong>Flat White</strong><span>Silky milk, two shots.</span></div><b>$4.50</b><button class="add" type="button" data-add="flat" aria-label="Add Flat White">Add</button></li>
+          <li data-item="latte" data-price="4.75"><div><strong>Latte</strong><span>Mild and milky.</span></div><b>$4.75</b><button class="add" type="button" data-add="latte" aria-label="Add Latte">Add</button></li>
+          <li data-item="ember" data-price="5.25"><div><strong>Ember Latte</strong><span>Brown sugar, cinnamon and steamed milk. The house favorite.</span></div><b>$5.25</b><button class="add" type="button" data-add="ember" aria-label="Add Ember Latte">Add</button></li>
+          <li data-item="cold" data-price="4.5"><div><strong>Cold Brew</strong><span>Steeped for 16 hours, served over ice.</span></div><b>$4.50</b><button class="add" type="button" data-add="cold" aria-label="Add Cold Brew">Add</button></li>
+        </ul>
+        <h3>Not coffee</h3>
+        <ul>
+          <li data-item="choc" data-price="4.5"><div><strong>Hot Chocolate</strong><span>Dark chocolate and whole milk.</span></div><b>$4.50</b><button class="add" type="button" data-add="choc" aria-label="Add Hot Chocolate">Add</button></li>
+          <li data-item="chai" data-price="4.75"><div><strong>Chai Latte</strong><span>Spiced black tea with milk.</span></div><b>$4.75</b><button class="add" type="button" data-add="chai" aria-label="Add Chai Latte">Add</button></li>
+          <li data-item="matcha" data-price="5"><div><strong>Matcha Latte</strong><span>Whisked green tea, lightly sweet.</span></div><b>$5.00</b><button class="add" type="button" data-add="matcha" aria-label="Add Matcha Latte">Add</button></li>
+        </ul>
+        <h3>Bites</h3>
+        <ul>
+          <li data-item="croissant" data-price="3.5"><div><strong>Butter Croissant</strong><span>Baked every morning.</span></div><b>$3.50</b><button class="add" type="button" data-add="croissant" aria-label="Add Butter Croissant">Add</button></li>
+          <li data-item="cookie" data-price="2.5"><div><strong>Oat Cookie</strong><span>Chewy, with brown sugar.</span></div><b>$2.50</b><button class="add" type="button" data-add="cookie" aria-label="Add Oat Cookie">Add</button></li>
+        </ul>
+        </div>
+        <aside class="ticket" id="ticket" aria-labelledby="ticket-h">
+          <div class="paper">
+            <h3 id="ticket-h">Your order</h3>
+            <p id="empty">Nothing yet. Tap Add on a drink to start.</p>
+            <button class="usual" id="usual" type="button" hidden></button>
+            <ul id="lines"></ul>
+            <fieldset><legend>Ready in</legend><label><input type="radio" name="min" value="10" checked><span>10 min</span></label><label><input type="radio" name="min" value="20"><span>20 min</span></label><label><input type="radio" name="min" value="30"><span>30 min</span></label></fieldset>
+            <p class="total"><span>Total</span><span id="total">$0.00</span></p>
+            <button class="btn" id="place" type="button" disabled>Place sample order</button>
+          </div>
+          <p id="msg" role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-<section id="menu" class="sec wrap" aria-labelledby="menu-h">
-<div class="head"><h2 class="hd rv" id="menu-h" data-t="menuH"></h2><p class="note rv" style="margin-top:.8rem" data-t="menuNote"></p></div>
-<div class="menu-grid">
-<div class="board glass rv" id="board"></div>
-<aside class="ticket glass rv" id="ticket" aria-labelledby="t-h">
-<h3 id="t-h" data-t="yo"></h3>
-<p class="empty" id="empty" style="margin-top:.5rem" data-t="empty"></p>
-<button class="btn ghost sm usual" id="usual" hidden></button>
-<ul id="lines"></ul>
-<div class="pick" role="group" aria-labelledby="pk-l"><span id="pk-l" data-t="pl"></span><button data-min="10" aria-pressed="true">10</button><button data-min="20" aria-pressed="false">20</button><button data-min="30" aria-pressed="false">30</button></div>
-<p class="tot"><span data-t="total"></span><span id="tot">$0.00</span></p>
-<button class="btn" id="place" style="width:100%" disabled data-t="place"></button>
-<p id="msg" role="status"></p>
-</aside>
-</div>
-</section>
+  <section class="quiz" id="quiz" aria-labelledby="quiz-h">
+    <div class="wrap">
+      <svg class="glass-cup" viewBox="0 0 300 380" aria-hidden="true"><defs><clipPath id="cup"><path d="M34 40h232l-24 290a26 26 0 0 1-26 24H84a26 26 0 0 1-26-24z"/></clipPath></defs><path d="M34 40h232l-24 290a26 26 0 0 1-26 24H84a26 26 0 0 1-26-24z" fill="#DCEBE4"/><g clip-path="url(#cup)"><g id="fill"><path d="M-300 56q37-18 75 0t75 0 75 0 75 0 75 0 75 0 75 0 75 0V420H-300z"/></g></g><path d="M34 40h232l-24 290a26 26 0 0 1-26 24H84a26 26 0 0 1-26-24z" fill="none" stroke="#24120A" stroke-width="12" stroke-linejoin="round"/></svg>
+      <div>
+        <h2 id="quiz-h">Not sure what to order?</h2>
+        <p class="lead">Answer three quick questions and we’ll suggest a drink.</p>
+        <div id="q" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 
-<section id="quiz" class="sec wrap" aria-labelledby="quiz-h">
-<div class="quiz-g">
-<div><h2 class="hd rv" id="quiz-h" data-t="quizH"></h2><p class="rv" style="margin-top:1rem;max-width:26rem" data-t="quizP"></p></div>
-<div class="quiz glass rv"><div class="pbar"><i id="pf"></i></div><div id="qb" aria-live="polite"></div></div>
-</div>
-</section>
+  <section class="story" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div>
+        <h2 id="story-h">One counter, one barista</h2>
+        <p>Ember Lane started as a Saturday-only counter with one grinder.</p>
+        <p>The Ember Latte began on a rainy Tuesday, when the owner stirred brown sugar and too much cinnamon into steamed milk. It has stayed on the menu since.</p>
+      </div>
+      <dl>
+        <div><dt>Roasted twice a week</dt><dd>Small batches, so the beans in your cup are only a few days old.</dd></div>
+        <div><dt>One barista</dt><dd>The owner pulls every shot and remembers your usual.</dd></div>
+        <div><dt>Pickup in 10 to 30 minutes</dt><dd>Order from this page and choose your time.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-<section id="story" class="sec wrap" aria-labelledby="story-h">
-<div class="story-g">
-<div><h2 class="hd rv" id="story-h" data-t="storyH"></h2><p class="rv" style="margin-top:1.2rem;max-width:34rem" data-t="s1"></p><p class="rv" style="max-width:34rem" data-t="s2"></p></div>
-<div class="tiles">
-<div class="tile big glass rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><ellipse cx="20" cy="20" rx="9" ry="13" transform="rotate(30 20 20)"/><path d="M13 27c5-3 9-9 14-14"/></svg><div><h3 data-t="tA"></h3><p data-t="tAd"></p></div></div>
-<div class="tile col glass rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 17h20v7a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9z"/><path d="M28 19h2a4 4 0 0 1 0 8h-3M16 5c-2 3 2 4 0 7M22 5c-2 3 2 4 0 7"/></svg><div><h3 data-t="tB"></h3><p data-t="tBd"></p></div></div>
-<div class="tile col acc glass rv"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="21" r="13"/><path d="M20 13v8l5 3M15 5h10"/></svg><div><h3 data-t="tC"></h3><p data-t="tCd"></p></div></div>
-</div>
-</div>
-</section>
-
-<section id="visit" class="sec wrap" aria-labelledby="visit-h">
-<div class="visit glass rv">
-<div><h2 class="hd" id="visit-h" data-t="visitH"></h2>
-<p style="margin-top:1.2rem;font-size:1.2rem" data-t="addr"></p>
-<p class="note" style="margin-top:.4rem" data-t="addrNote"></p>
-<p class="note" style="margin:1rem 0 1.4rem" data-t="bn"></p>
-<a class="btn mag" href="#menu" data-t="c1"></a></div>
-<table><caption class="note" style="text-align:left;padding-bottom:.4rem" data-t="hc"></caption><tbody id="hours"></tbody></table>
-</div>
-</section>
-<section id="built" class="sec wrap" aria-labelledby="built-h">
-<div class="built glass">
-<div><h2 class="hd rv" id="built-h" data-t="bH"></h2><p class="rv" style="margin:1.2rem 0 1.6rem;max-width:30rem;font-size:1.2rem" data-t="bP"></p><a class="btn mag rv" data-t="bCta"></a></div>
-<div class="fe">
-<div class="rv"><h3 data-t="bA"></h3><p data-t="bAd"></p></div>
-<div class="rv"><h3 data-t="bB"></h3><p data-t="bBd"></p></div>
-<div class="rv"><h3 data-t="bC"></h3><p data-t="bCd"></p></div>
-</div>
-</div>
-</section>
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div>
+        <h2 id="visit-h">Visit Ember Lane</h2>
+        <p class="address">12 Lantern Street</p>
+        <p data-status></p>
+        <div class="door" aria-hidden="true"><span id="door">Open</span></div>
+      </div>
+      <table><caption>Opening hours</caption><tbody id="hours"></tbody></table>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><p><strong data-t="f1"></strong><span data-t="f2"></span></p></div></footer>
-<div class="bar glass" id="bar"><span id="bar-t"></span><a class="btn sm" href="#ticket" data-t="vo"></a></div>
-
-<script>
-var T={en:{bH:"Built by Jiemotion",bP:"Ember Lane is a made-up café. I built this page to show what a café site can do beyond listing a menu and an address.",bA:"Orders that build themselves",bAd:"Customers choose from your menu and you receive their order as one list.",bB:"A page that speaks two languages",bBd:"One tap switches the whole page between English and Indonesian.",bC:"Made for phones",bCd:"Buttons are sized for thumbs, and the page follows the visitor’s light or dark setting. Animations stop for anyone who has reduced motion turned on.",bCta:"Get a page like this",ttl:"Ember Lane Coffee: your usual, warm and ready",skip:"Skip to the menu",nMenu:"Menu",nQuiz:"Find your drink",nStory:"Story",nVisit:"Visit",h1:"Your usual, warm and ready.",lead:"Ember Lane is a one-barista café on Lantern Street. Pick your drinks here and we’ll have them waiting at the counter.",c1:"Order ahead",c2:"Find us",tag:"Add an Ember Latte",menuH:"Today’s menu",menuNote:"Tap Add and your order builds on the ticket.",yo:"Your order",empty:"Nothing yet. Tap Add on a drink to start.",total:"Total",place:"Place sample order",pl:"Ready in (minutes)",vo:"View order",quizH:"Not sure what to order?",quizP:"Answer three quick questions and we’ll suggest a drink. Add it straight to your order.",storyH:"One counter, one barista",s1:"Ember Lane started as a Saturday-only counter with one grinder.",s2:"The Ember Latte began on a rainy Tuesday, when the owner stirred brown sugar and too much cinnamon into steamed milk. It has stayed on the menu since.",tA:"Roasted twice a week",tAd:"Small batches, so the beans in your cup are only a few days old.",tB:"One barista",tBd:"The owner pulls every shot and remembers your usual.",tC:"Pickup in 10 to 30 minutes",tCd:"Order from this page and choose your time.",visitH:"Visit Ember Lane",addr:"12 Lantern Street",addrNote:"Sample address. This shop is made up.",bn:"The open-now badge follows the time on your device.",hc:"Opening hours",f1:"Concept project.",f2:" Ember Lane Coffee is a made-up shop built for a portfolio. The name, address, menu and hours are fictional, and no order is ever sent.",grp:["Coffee","Not coffee","Bites"],add:"Add",done:"Added",ph:"Your sample order will be ready in {n} minutes. This is a concept project, so nothing was sent.",qn:"Question",of:"of",pk:"We picked this for you",ch:"You chose",ic:" (iced)",at:"Add to my order, ",ag:"Start over",to:" to ",d:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],op:"Open now, until ",cl:"Closed, opens today at ",ct:"Closed, opens tomorrow at ",rm:"Remove one ",am:"Add one more ",us:"Add your usual: ",i1:"item",i2:"items",gm:["Good morning","Good afternoon","Good afternoon","Good evening"]},
-id:{bH:"Dibuat oleh Jiemotion",bP:"Ember Lane adalah kafe rekaan. Saya membuat halaman ini untuk menunjukkan apa yang bisa dilakukan situs kafe selain memajang menu dan alamat.",bA:"Pesanan tersusun sendiri",bAd:"Pelanggan memilih dari menumu dan kamu menerima pesanannya sebagai satu daftar.",bB:"Halaman dua bahasa",bBd:"Satu ketukan mengganti seluruh halaman antara bahasa Inggris dan Indonesia.",bC:"Dibuat untuk ponsel",bCd:"Tombolnya cukup besar untuk jempol, dan halaman mengikuti mode terang atau gelap pengunjung. Animasi berhenti bagi pengunjung yang mengaktifkan pengurangan gerakan.",bCta:"Pesan halaman seperti ini",ttl:"Ember Lane Coffee: pesanan biasamu, hangat dan siap",skip:"Lompat ke menu",nMenu:"Menu",nQuiz:"Cari minumanmu",nStory:"Cerita",nVisit:"Kunjungi",h1:"Pesanan biasamu, hangat dan siap.",lead:"Ember Lane adalah kafe dengan satu barista di Lantern Street. Pilih minumanmu di sini, dan kami siapkan di konter.",c1:"Pesan dulu",c2:"Cari kami",tag:"Tambah Ember Latte",menuH:"Menu hari ini",menuNote:"Ketuk Tambah, pesananmu langsung tersusun di tiket.",yo:"Pesananmu",empty:"Belum ada. Ketuk Tambah pada satu minuman untuk mulai.",total:"Total",place:"Kirim pesanan contoh",pl:"Siap dalam (menit)",vo:"Lihat pesanan",quizH:"Bingung mau pesan apa?",quizP:"Jawab tiga pertanyaan singkat, lalu kami sarankan satu minuman. Langsung tambahkan ke pesananmu.",storyH:"Satu meja, satu barista",s1:"Ember Lane dimulai dari meja kecil yang hanya buka hari Sabtu, dengan satu mesin giling.",s2:"Ember Latte lahir di suatu Selasa yang hujan, ketika pemiliknya mengaduk brown sugar dan kayu manis yang kebanyakan ke dalam susu panas. Sejak itu menu ini tidak pernah hilang dari daftar.",tA:"Disangrai dua kali seminggu",tAd:"Jumlahnya kecil, jadi biji kopi di cangkirmu baru beberapa hari disangrai.",tB:"Satu barista",tBd:"Pemiliknya membuat setiap shot sendiri dan ingat pesanan biasamu.",tC:"Ambil dalam 10 sampai 30 menit",tCd:"Pesan dari halaman ini dan pilih waktunya.",visitH:"Kunjungi Ember Lane",addr:"12 Lantern Street",addrNote:"Alamat contoh. Kedai ini fiktif.",bn:"Lencana buka-sekarang mengikuti jam di perangkatmu.",hc:"Jam buka",f1:"Proyek konsep.",f2:" Ember Lane Coffee adalah kedai rekaan yang dibuat untuk portofolio. Nama, alamat, menu, dan jam bukanya fiktif, dan tidak ada pesanan yang benar-benar dikirim.",grp:["Kopi","Bukan kopi","Camilan"],add:"Tambah",done:"Ditambah",ph:"Pesanan contohmu siap dalam {n} menit. Ini proyek konsep, jadi tidak ada yang terkirim.",qn:"Pertanyaan",of:"dari",pk:"Pilihan kami untukmu",ch:"Pilihanmu:",ic:" (pakai es)",at:"Tambah ke pesanan, ",ag:"Ulangi",to:" sampai ",d:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],op:"Buka sekarang, sampai ",cl:"Tutup, buka hari ini pukul ",ct:"Tutup, buka besok pukul ",rm:"Kurangi satu ",am:"Tambah satu lagi ",us:"Tambah pesanan biasamu: ",i1:"item",i2:"item",gm:["Selamat pagi","Selamat siang","Selamat sore","Selamat malam"]}};
-var M=[["espresso",["Espresso","Espresso"],["Double shot, short and rich.","Double shot, pendek dan pekat."],3,0],["americano",["Americano","Americano"],["Espresso with hot water.","Espresso dengan air panas."],3.5,0],["flat",["Flat White","Flat White"],["Silky milk, two shots.","Susu lembut, dua shot."],4.5,0],["latte",["Latte","Latte"],["Mild and milky.","Lembut dan creamy."],4.75,0],["ember",["Ember Latte","Ember Latte"],["Brown sugar, cinnamon and steamed milk. The house favorite.","Brown sugar, kayu manis, dan susu panas. Favorit rumah."],5.25,0],["cold",["Cold Brew","Cold Brew"],["Steeped for 16 hours, served over ice.","Diseduh dingin 16 jam, disajikan dengan es."],4.5,0],["choc",["Hot Chocolate","Cokelat Panas"],["Dark chocolate and whole milk.","Cokelat hitam dan susu full cream."],4.5,1],["chai",["Chai Latte","Chai Latte"],["Spiced black tea with milk.","Teh hitam berempah dengan susu."],4.75,1],["matcha",["Matcha Latte","Matcha Latte"],["Whisked green tea, lightly sweet.","Teh hijau yang dikocok, manis tipis."],5,1],["croissant",["Butter Croissant","Croissant Mentega"],["Baked every morning.","Dipanggang setiap pagi."],3.5,2],["banana",["Banana Bread","Roti Pisang"],["Thick slice, toasted if you ask.","Potongan tebal, dipanggang kalau kamu minta."],3.75,2],["cookie",["Oat Cookie","Kue Oat"],["Chewy, with brown sugar.","Kenyal, dengan brown sugar."],2.5,2]];
-var QQ={en:[["How do you want to feel?",["Awake","Cozy","Spoiled"]],["Hot or cold?",["Hot","Cold"]],["What kind of taste?",["Strong","Sweet","Mild"]]],id:[["Kamu ingin merasa apa?",["Segar","Nyaman","Manjain"]],["Panas atau dingin?",["Panas","Dingin"]],["Rasa seperti apa?",["Kuat","Manis","Lembut"]]]};
-var R=[[["espresso","flat","flat"],["cold","cold","cold"]],[["chai","choc","ember"],["matcha","ember","ember"]],[["matcha","latte","chai"],["matcha","latte","latte"]]];
-var H=[[8,18],[7,17],[7,17],[7,17],[7,17],[7,17],[8,18]];
-var G=window.gsap,RM=matchMedia("(prefers-reduced-motion: reduce)").matches,A=!!G&&!RM,LITE=matchMedia("(pointer:coarse)").matches,lang="en",L,I,order={},step=0,ans=[],busy=0,pm=10,usual=null,tvis=false,bc=0,bt=0,tw={v:0};
-var $=function(i){return document.getElementById(i)};
-var money=function(n){return"$"+n.toFixed(2)};
-var find=function(id){return M.filter(function(m){return m[0]===id})[0]};
-var each=function(q,f){Array.prototype.forEach.call(document.querySelectorAll(q),f)};
-try{lang=localStorage.getItem("el-lang")||lang}catch(e){}
-if(lang!=="id"&&lang!=="en")lang="en";
-try{usual=JSON.parse(localStorage.getItem("el-usual")||"null")}catch(e){usual=null}
-if(usual&&typeof usual==="object"){Object.keys(usual).forEach(function(k){if(!find(k)||!(usual[k]>0))delete usual[k];else usual[k]=Math.max(1,Math.min(20,Math.floor(+usual[k])))})}else usual=null;
-
-/* language */
-function setL(l){lang=l;L=T[l];I=l==="id"?1:0;document.documentElement.lang=l;document.title=L.ttl;
-each("[data-t]",function(e){var v=L[e.dataset.t];if(e.dataset.w!==undefined){e.setAttribute("aria-label",v);e.innerHTML='<span aria-hidden="true">'+v.split(" ").map(function(w){return'<span class="w">'+w.split("").map(function(c){return'<span class="c">'+c+"</span>"}).join("")+"</span>"}).join(" ")+"</span>"}else e.textContent=v});
-each(".lang button",function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
-board();draw();quiz(1);hours();status();ubtn();bar()}
-function heroIn(){if(A)G.fromTo(".c",{yPercent:115,rotateX:-60,autoAlpha:0},{yPercent:0,rotateX:0,autoAlpha:1,duration:.9,stagger:.025,ease:"expo.out"})}
-function rows(){if(A)G.fromTo("#board li",{autoAlpha:0,x:-24},{autoAlpha:1,x:0,duration:.55,stagger:.035,ease:"power3.out",clearProps:"all"})}
-function switchL(l){if(l===lang)return;try{localStorage.setItem("el-lang",l)}catch(e){}
-if(!A){setL(l);return}
-G.to("main",{autoAlpha:0,y:10,duration:.18,onComplete:function(){setL(l);heroIn();rows();G.to("main",{autoAlpha:1,y:0,duration:.35,onComplete:function(){G.set("main",{clearProps:"all"})}})}})}
-
-/* menu and order */
-function board(){var h="",g=-1;M.forEach(function(m){if(m[4]!==g){if(g>=0)h+="</ul>";g=m[4];h+="<h3>"+L.grp[g]+"</h3><ul>"}
-h+="<li><div>"+m[1][I]+"<small>"+m[2][I]+'</small></div><span class="price">'+money(m[3])+'</span><button class="btn sm" data-add="'+m[0]+'" aria-label="'+L.add+" "+m[1][I]+'">'+L.add+"</button></li>"});$("board").innerHTML=h+"</ul>"}
-function count(b){if(!A){$("tot").textContent=money(b);tw.v=b;return}G.to(tw,{v:b,duration:.5,ease:"power2.out",overwrite:true,onUpdate:function(){$("tot").textContent=money(tw.v)}})}
-function draw(ch){var h="",t=0,c=0;Object.keys(order).forEach(function(id){var m=find(id),q=order[id];t+=m[3]*q;c+=q;
-h+="<li"+(id===ch?' class="'+(q===1?"new":"flash")+'"':"")+"><span>"+m[1][I]+'</span><span class="price">'+money(m[3]*q)+'</span><div class="qty"><button data-less="'+id+'" aria-label="'+L.rm+m[1][I]+'">−</button><span>'+q+'</span><button data-add="'+id+'" aria-label="'+L.am+m[1][I]+'">+</button></div></li>'});
-$("lines").innerHTML=h;count(t);$("empty").hidden=c>0;$("place").disabled=c===0;bar(c,t);
-if(ch&&A){G.from("#lines li.new",{x:-24,autoAlpha:0,duration:.45,ease:"power3.out"});G.fromTo("#lines li.flash",{backgroundColor:"rgba(23,117,111,.3)"},{backgroundColor:"rgba(23,117,111,0)",duration:.7})}}
-function bump(){var t=$("bar").classList.contains("show")?$("bar-t"):$("ticket");if(A)G.fromTo(t,{scale:1},{scale:1.06,duration:.14,yoyo:true,repeat:1,ease:"power2.out"})}
-function fly(from){if(!A)return;var b=document.createElement("i"),r=from.getBoundingClientRect(),g=($("bar").classList.contains("show")?$("bar-t"):$("tot")).getBoundingClientRect(),
-x0=r.left+r.width/2,y0=r.top+r.height/2,x1=g.left+g.width/2,y1=Math.min(Math.max(g.top+g.height/2,20),innerHeight-20);
-b.className="bean";document.body.appendChild(b);G.set(b,{x:x0,y:y0});
-G.timeline({onComplete:function(){b.remove();bump()}}).to(b,{x:(x0+x1)/2,y:Math.min(y0,y1)-90,scale:1.4,rotation:180,duration:.4,ease:"power2.out"}).to(b,{x:x1,y:y1,scale:.4,rotation:360,autoAlpha:.3,duration:.45,ease:"power2.in"})}
-function burst(x,y,n){if(!A)return;for(var k=0;k<n;k++){var b=document.createElement("i"),a=Math.random()*6.28,d=60+Math.random()*90;b.className="bean s";document.body.appendChild(b);
-G.fromTo(b,{x:x,y:y,scale:1,autoAlpha:1},{x:x+Math.cos(a)*d,y:y+Math.sin(a)*d-40,rotation:a*90,scale:.6,autoAlpha:0,duration:.8+Math.random()*.3,ease:"power3.out",onComplete:b.remove.bind(b)})}}
-function add(id,btn){order[id]=(order[id]||0)+1;$("msg").textContent="";draw(id);
-if(btn){if(A)G.fromTo(btn,{scale:1.18},{scale:1,duration:.5,ease:"back.out(3)"});fly(btn);
-if(btn.closest("#board")){btn.textContent=L.done;btn.classList.add("done");setTimeout(function(){btn.textContent=L.add;btn.classList.remove("done")},1000)}}}
-function ubtn(){var u=$("usual"),k=usual?Object.keys(usual):[];if(!k.length){u.hidden=true;return}u.hidden=false;u.textContent=L.us+k.map(function(i){return find(i)[1][I]+(usual[i]>1?" ×"+usual[i]:"")}).join(", ")}
-function bar(c,t){if(c!==undefined){bc=c;bt=t}$("bar").classList.toggle("show",bc>0&&!tvis);$("bar-t").textContent=bc+" "+(bc===1?L.i1:L.i2)+", "+money(bt)}
-
-/* quiz */
-function quiz(s){var el=$("qb"),Q=QQ[lang],h;
-if(step<3){h='<p class="meta">'+L.qn+" "+(step+1)+" "+L.of+" 3</p><h3>"+Q[step][0]+'</h3><div class="opts">'+Q[step][1].map(function(o,i){return'<button data-pick="'+i+'">'+o+"</button>"}).join("")+"</div>"}
-else{var m=find(R[ans[2]][ans[1]][ans[0]]),ic=ans[1]===1&&m[0]!=="cold";
-h='<p class="meta">'+L.pk+'</p><p class="res">'+m[1][I]+(ic?L.ic:"")+"</p><p>"+m[2][I]+'</p><p class="note" style="margin-top:.5rem">'+L.ch+" "+[Q[0][1][ans[0]],Q[1][1][ans[1]],Q[2][1][ans[2]]].join(", ").toLowerCase()+'.</p><div class="cta" style="margin-top:1.3rem"><button class="btn" data-addres="'+m[0]+'">'+L.at+money(m[3])+'</button><button class="btn ghost" id="again">'+L.ag+"</button></div>"}
-el.innerHTML='<div class="qin">'+h+"</div>";
-if(A){G.to("#pf",{width:(step/3*100)+"%",duration:.8,ease:"elastic.out(1,.7)",overwrite:true});
-if(!s){G.fromTo(".qin",{x:48,autoAlpha:0},{x:0,autoAlpha:1,duration:.5,ease:"power3.out"});
-G.fromTo(".opts button",{y:16,autoAlpha:0},{y:0,autoAlpha:1,duration:.4,stagger:.07,delay:.15,ease:"back.out(2)",clearProps:"all"});
-if(step===3)G.fromTo(".res",{scale:.3,rotation:-8,autoAlpha:0},{scale:1,rotation:0,autoAlpha:1,duration:.8,ease:"back.out(2.2)"})}}
-else $("pf").style.width=(step/3*100)+"%"}
-function nextQ(){step++;busy=0;quiz();var f=$("qb").querySelector("button");if(f)f.focus({preventScroll:true});if(step===3){var c=$("qb").getBoundingClientRect();burst(c.left+c.width/2,c.top+50,18)}}
-
-/* hours and live badge */
-function fmt(h){return I?("0"+h).slice(-2)+".00":(h%12||12)+":00 "+(h<12?"AM":"PM")}
-function hours(){$("hours").innerHTML=[1,2,3,4,5,6,0].map(function(d){return'<tr data-d="'+d+'"><th scope="row">'+L.d[d]+"</th><td>"+fmt(H[d][0])+L.to+fmt(H[d][1])+"</td></tr>"}).join("")}
-function status(){var n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),o=H[d][0],c=H[d][1],open=m>=o*60&&m<c*60,t;
-if(open)t=L.op+fmt(c);else if(m<o*60)t=L.cl+fmt(o);else t=L.ct+fmt(H[(d+1)%7][0]);
-var hh=n.getHours(),tx=L.gm[hh<11?0:hh<15?1:hh<18?2:3]+". "+t;if($("badge-t").textContent!==tx)$("badge-t").textContent=tx;
-$("badge").className="badge glass in"+(open?" open":"");
-each("#hours tr",function(r){if(+r.dataset.d===d)r.setAttribute("aria-current","date");else r.removeAttribute("aria-current")})}
-
-/* events */
-document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-if(b.dataset.l)switchL(b.dataset.l);
-if(b.dataset.add)add(b.dataset.add,b);
-if(b.dataset.less){var id=b.dataset.less;order[id]--;if(order[id]<1)delete order[id];draw()}
-if(b.dataset.min){pm=+b.dataset.min;each(".pick button",function(x){x.setAttribute("aria-pressed",x===b)})}
-if(b.id==="usual"&&usual){Object.keys(usual).forEach(function(k){order[k]=(order[k]||0)+usual[k]});draw(Object.keys(usual)[0]);fly(b)}
-if(b.id==="place"){var r=b.getBoundingClientRect(),m=$("msg");burst(r.left+r.width/2,r.top,18);usual=JSON.parse(JSON.stringify(order));try{localStorage.setItem("el-usual",JSON.stringify(usual))}catch(x){}order={};draw();ubtn();m.textContent=L.ph.replace("{n}",pm);if(A)G.fromTo(m,{scale:1.5,rotation:-6,autoAlpha:0},{scale:1,rotation:0,autoAlpha:1,duration:.55,ease:"back.out(2)"})}
-if(b.dataset.addres){var q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top,10);add(b.dataset.addres,b)}
-if(b.dataset.pick!==undefined&&!busy){busy=1;ans.push(+b.dataset.pick);if(A){G.to(b,{scale:1.12,duration:.15,yoyo:true,repeat:1});G.to(".qin",{x:-48,autoAlpha:0,duration:.3,delay:.22,ease:"power2.in",onComplete:nextQ})}else nextQ()}
-if(b.id==="again"){step=0;ans=[];quiz();var f=$("qb").querySelector("button");if(f)f.focus({preventScroll:true})}});
-document.addEventListener("pointermove",function(e){if(e.pointerType!=="mouse")return;var g=e.target.closest&&e.target.closest(".glass");if(!g)return;var r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
-if(window.IntersectionObserver)new IntersectionObserver(function(es){tvis=es[0].isIntersecting;bar()},{threshold:.15}).observe($("ticket"));
-
-/* GSAP motion */
-function init(){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
-window.heroOn=1;G.set(".tag",{rotation:10});
-G.timeline({defaults:{ease:"power3.out"}}).fromTo(".top",{yPercent:-160,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.9})
-.fromTo(".c",{yPercent:115,rotateX:-60,autoAlpha:0},{yPercent:0,rotateX:0,autoAlpha:1,duration:1,stagger:.03,ease:"expo.out"},"-=.5")
-.fromTo(".hero .in",{y:28,autoAlpha:0},{y:0,autoAlpha:1,duration:.8,stagger:.1},"-=.7");
-/* ambient, slow and decorative */
-G.to(".o1",{x:80,scale:1.15,duration:11,repeat:-1,yoyo:true,ease:"sine.inOut"});
-G.to(".o2",{x:-70,scale:.9,duration:13,repeat:-1,yoyo:true,ease:"sine.inOut"});
-G.to(".o3",{x:50,duration:9,repeat:-1,yoyo:true,ease:"sine.inOut"});
-each(".sh",function(el,i){var d=i%2?-1:1;G.to(el,{rotation:d*(10+i*3),x:d*(22+i*7),y:-d*(16+i*5),duration:10+i*1.6,repeat:-1,yoyo:true,ease:"sine.inOut"});
-if(!LITE)G.to(el,{yPercent:-d*(22+i*6),ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1+i*.15}})});
-G.from(".sh",{scale:.6,duration:1.5,stagger:.08,ease:"expo.out"});
-G.fromTo(".steam",{strokeDashoffset:60,opacity:0},{strokeDashoffset:-60,opacity:.85,duration:3.4,repeat:-1,stagger:1.1,ease:"sine.inOut"});
-G.to(".fl",{scaleY:.88,scaleX:1.12,rotation:4,transformOrigin:"50% 100%",duration:.7,repeat:-1,yoyo:true,ease:"sine.inOut"});
-/* scroll-linked */
-G.to("#prog",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:LITE?true:.3}});
-if(!LITE){G.to(".cup-card",{yPercent:-10,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-G.to(".o1",{y:260,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1}});
-G.to(".o2",{y:-220,ease:"none",scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.4}})}
-var nh=false;ScrollTrigger.create({start:0,end:"max",onUpdate:function(s){var hide=s.direction===1&&s.scroll()>240;if(hide!==nh){nh=hide;G.to(".top",{yPercent:hide?-160:0,duration:.35,ease:"power2.out",overwrite:"auto"})}}});
-document.querySelector(".top").addEventListener("focusin",function(){nh=false;G.to(".top",{yPercent:0,duration:.25,overwrite:"auto"})});
-/* reveals */
-ScrollTrigger.batch(".rv",{start:"top 92%",once:true,onEnter:function(b){G.fromTo(b,{y:36,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,stagger:.12,ease:"power3.out",clearProps:"transform"});
-b.forEach(function(e){if(e.tagName==="H2")G.to(e,{"--w":"84px",duration:.9,delay:.35,ease:"power3.out"})})}});
-ScrollTrigger.create({trigger:"#board",start:"top 90%",once:true,onEnter:rows});
-ScrollTrigger.create({trigger:"#hours",start:"top 92%",once:true,onEnter:function(){G.fromTo("#hours tr",{autoAlpha:0,x:20},{autoAlpha:1,x:0,duration:.5,stagger:.06,ease:"power3.out",clearProps:"all"})}});
-G.fromTo("#visit-h",{"--w":"0px"},{"--w":"84px",duration:.9,ease:"power3.out",scrollTrigger:{trigger:"#visit-h",start:"top 90%",once:true}});
-/* marquee that speeds up with scroll */
-if(!LITE){var mt=G.to("#mq",{xPercent:-50,duration:34,ease:"none",repeat:-1});
-var tgt=1,ts=1;ScrollTrigger.create({start:0,end:"max",onUpdate:function(s){tgt=1+Math.min(Math.abs(s.getVelocity())/300,5)}});G.ticker.add(function(){tgt+=(1-tgt)*.04;ts+=(tgt-ts)*.15;mt.timeScale(ts)})}
-/* pointer-driven depth and magnetic buttons */
-if(matchMedia("(pointer:fine)").matches){
-var hero=document.querySelector(".hero"),lay=[[".cup-card svg",18],[".tag",40]].map(function(a){return{x:G.quickTo(a[0],"x",{duration:.7,ease:"power3"}),y:G.quickTo(a[0],"y",{duration:.7,ease:"power3"}),k:a[1]}});
-hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;lay.forEach(function(l){l.x(dx*l.k);l.y(dy*l.k)})});
-hero.addEventListener("pointerleave",function(){lay.forEach(function(l){l.x(0);l.y(0)})});
-each(".mag",function(b){var x=G.quickTo(b,"x",{duration:.5,ease:"power3"}),y=G.quickTo(b,"y",{duration:.5,ease:"power3"});
-b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.3);y((e.clientY-r.top-r.height/2)*.3)});
-b.addEventListener("pointerleave",function(){x(0);y(0)})})}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ScrollTrigger.refresh()})}
-
-var mk=["Espresso","Flat White","Ember Latte","Cold Brew","Chai Latte","Matcha Latte","Croissant"].map(function(w){return"<span>"+w+"</span><i></i>"}).join("");
-$("mq").innerHTML='<div class="mg">'+mk+'</div><div class="mg">'+mk+"</div>";
-if(LITE)$("mq").classList.add("lite");
-setL(lang);
-setInterval(status,60000);
-if(A)init();else if(G)document.documentElement.classList.add("static");
-</script>
+<footer><div class="wrap"><p>Ember Lane Coffee is a made-up shop. The address, menu and hours are examples, and no order is ever sent.</p></div></footer>
+<section class="sample" lang="id" aria-label="Tentang website ini"><div class="wrap"><p>Website merupakan sample dari Jiemotion.</p><a class="btn" href="https://jiemotion.vercel.app/">Pesan Web</a></div></section>
+<div class="bar" id="bar"><span id="bar-t"></span><a href="#ticket">View order</a></div>
 </body>
 </html>
