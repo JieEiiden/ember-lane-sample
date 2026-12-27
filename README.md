@@ -9,3 +9,5 @@ Plain HTML, CSS and JavaScript, no build step.
 - `app.js`: order ticket, drink quiz and opening hours
 
 Live: https://emberlane-psi.vercel.app
+
+Every push to `main` is deployed by Vercel.
